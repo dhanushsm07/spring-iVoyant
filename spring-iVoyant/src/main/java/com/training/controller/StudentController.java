@@ -2,11 +2,13 @@ package com.training.controller;
 
 import javax.validation.Valid;
 
+import com.training.exception.StudentNotFoundException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.training.model.Student;
@@ -31,5 +33,13 @@ public class StudentController {
             return "student-form";
         }
         return "student-result";
+    }
+
+    @GetMapping("/student/{id}")
+    public String getStudent(@PathVariable int id) {
+        if (id == 0) {
+            throw new StudentNotFoundException("Student not found");
+        }
+        return "student";
     }
 }
