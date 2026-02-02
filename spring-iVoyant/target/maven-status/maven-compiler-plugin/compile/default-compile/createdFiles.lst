@@ -1,0 +1,5 @@
+com\training\controller\StudentController.class
+com\training\config\DispatcherServletInitializer.class
+com\training\model\Student.class
+com\training\Main.class
+com\training\config\WebConfig.class
